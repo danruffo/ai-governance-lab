@@ -22,4 +22,4 @@ The approach draws on ISO/IEC 42001 (scope, inventory) and the NIST AI RMF (map,
 
 ## Data policy
 
-Product names, workflow IDs, spend figures and internal paths are removed. No personal data and no employer data appear here.
+Product names, workflow IDs, spend figures and internal paths are removed. No personal data and no data from any other organisation appear here.

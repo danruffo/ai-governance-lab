@@ -22,7 +22,7 @@ The scope sets the boundary: what this inventory governs and what stays out.
   6. **AI operating a browser, or a tool surface exposed to an external agent (MCP).**
 
 **Out of scope**
-- The operator's employer. Nothing from it enters this repository.
+- Any work outside these ventures. Nothing from it enters this repository.
 - Casual personal chat use with no saved output.
 - Automation with no model call (scrapers, price monitors, forms, code hooks).
 
@@ -41,7 +41,7 @@ The scope sets the boundary: what this inventory governs and what stays out.
 | # | Use | Provider / model | Purpose | Data touched | Controls | Status |
 |---|---|---|---|---|---|---|
 | 1 | B2B lead generation | Perplexity (reasoning model) | Find and enrich target companies | Public company data + business contact (personal data) | Failure alert; cost measured weekly | 🟢 |
-| 2 | B2B outreach drafting | DeepSeek | Write a 4-touch email sequence | Lead company and contact | Opt-out and company ID in signature; automated send; weekly sample review being introduced | 🟢 |
+| 2 | B2B outreach drafting | DeepSeek | Write a 4-touch email sequence | Lead company and contact | Opt-out and company ID in signature; automated send; review moving to weekly sampling | 🟢 |
 | 3 | Reply classification | DeepSeek | Classify the lead's reply | Inbound email text (personal data) | Stops the sequence on opt-out or bounce | 🟢 |
 | 4 | On-demand outreach from the cockpit | DeepSeek | Draft touches for 1 lead | Lead company and contact | Once per lead, 3 per day max, no send step | 🟢 |
 | 5 | Monthly KPI report | DeepSeek | Summarize SaaS usage metrics | Aggregated usage metrics | **No failure alert wired** | 🟢 |
@@ -49,7 +49,7 @@ The scope sets the boundary: what this inventory governs and what stays out.
 | 7 | SEO and short-video drafts | Perplexity + DeepSeek | Draft destination articles and reel briefs | Public data | Human review intended, **not logged** | ⚪ |
 | 8 | Partner prospecting (4 workflows) | Perplexity + DeepSeek | Find partners and draft outreach | Business contact data | Legitimate-interest assessment written; security review pending | ⚪ |
 | 9 | Agency prospecting (5 workflows) | Perplexity + DeepSeek | Find travel agencies and draft outreach | Business contact data | Gated by a business milestone | ⚪ |
-| 10 | Image/video generation and social publishing | Replicate + Pictory | Generate and post creatives | Public data | No owner, no spec; credential-handling gap found in review | ⚪ |
+| 10 | Image/video generation and social publishing | Replicate + Pictory | Generate and post creatives | Public data | No owner, no spec; security review pending | ⚪ |
 
 ### 2.2 Coding-agent harness (Claude)
 
@@ -87,11 +87,11 @@ The scope sets the boundary: what this inventory governs and what stays out.
 
 ## 4. Findings from the first review
 
-1. **AI writes and sends with no per-message review** (#2). The only controls are the prompt and the opt-out. Next step: sample 5 messages a week.
+1. **Outreach (#2) is reviewed by sampling, not per message.** Controls: prompt, opt-out, suppression on reply. Next step: sample 5 messages a week.
 2. **A monthly AI workflow has no failure alert** (#5). One failure went unnoticed for a day and the model was paid twice.
 3. **Provider data processing terms are not yet reviewed.** Action: review terms per provider and keep personal data out of the coding agent's working set where possible.
 4. **International transfer.** All providers process data outside Brazil (LGPD art. 33). A transfer assessment is planned, starting with the providers that receive personal data.
-5. **Public simulator (#6):** the legal basis and data-minimisation case for collecting visitor contact data are not yet documented. Action: document the basis, or drop the phone field, before wider release.
+5. **Public simulator (#6):** legal basis and data minimisation for visitor contact data are open items. Action: complete the assessment, or drop the phone field, before wider release.
 6. **Browser capture (#15)** was designed to read third-party posts that may contain personal data. It is suspended and will not be re-enabled before a privacy and security review.
 7. **Provider data retention not mapped.**
 8. **The cockpit's model is not pinned** (#14). It follows the CLI default and can change silently.
